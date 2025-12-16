@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleaning Cost Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .calculator-wrapper {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .input-field {
+      transition: all 0.2s ease;
+    }
+    
+    .input-field:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      outline: none;
+      border-color: #0ea5e9;
+    }
+    
+    .quote-result {
+      animation: slideIn 0.4s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-primary {
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="h-full" style="background-color: #f0f9ff;">
+  <div id="app" class="calculator-wrapper h-full w-full overflow-auto p-4">
+    
+    <!-- Calculator Form -->
+    <div id="calculatorForm" style="background: #ffffff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); max-width: 500px; margin: 0 auto;">
+      
+      <div style="text-align: center; margin-bottom: 24px;">
+        <h1 style="color: #1e293b; font-size: 24px; font-weight: 700; margin-bottom: 8px;">Get Your Instant Quote</h1>
+        <p style="color: #64748b; font-size: 14px;">Professional cleaning services tailored to your needs</p>
+      </div>
+
+      <!-- Cleaning Type -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Cleaning Type</label>
+        <select id="cleaningType" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;">
+          <option value="standard">Standard Cleaning</option>
+          <option value="deep">Deep Cleaning</option>
+          <option value="moveInOut">Move In/Out Cleaning</option>
+        </select>
+      </div>
+
+      <!-- Technicians -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Number of Technicians</label>
+        <select id="technicians" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;">
+          <option value="1">1 Technician ($45/hr)</option>
+          <option value="2" selected>2 Technicians ($90/hr)</option>
+        </select>
+      </div>
+
+      <!-- Bedrooms & Bathrooms -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+        <div>
+          <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Bedrooms</label>
+          <select id="bedrooms" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+        <div>
+          <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Bathrooms</label>
+          <select id="bathrooms" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4+</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Square Footage -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Square Footage (optional)</label>
+        <input type="number" id="sqft" placeholder="e.g., 1500" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; box-sizing: border-box;">
+      </div>
+
+      <!-- Hours -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Estimated Hours</label>
+        <select id="hours" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;">
+          <option value="2">2 hours</option>
+          <option value="2.5">2.5 hours</option>
+          <option value="3">3 hours</option>
+          <option value="3.5" selected>3.5 hours</option>
+          <option value="4">4 hours</option>
+          <option value="4.5">4.5 hours</option>
+          <option value="5">5 hours</option>
+          <option value="5.5">5.5 hours</option>
+          <option value="6">6 hours</option>
+          <option value="6.5">6.5 hours</option>
+          <option value="7">7 hours</option>
+          <option value="7.5">7.5 hours</option>
+          <option value="8">8 hours</option>
+        </select>
+      </div>
+
+      <!-- Pet Level -->
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Pet Hair Level</label>
+        <select id="pets" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;">
+          <option value="none">No Pets</option>
+          <option value="light">Light Pet Hair</option>
+          <option value="heavy">Heavy Pet Hair</option>
+          <option value="buildup">Heavy Build-up / First Time Clean</option>
+        </select>
+      </div>
+
+      <!-- Add-ons -->
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 12px;">Add-on Services</label>
+        <div style="display: grid; gap: 8px;">
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" class="addon-checkbox" data-label="Inside Oven" data-price="25" style="margin-right: 10px; width: 18px; height: 18px;">
+            <span style="color: #1e293b; font-size: 14px;">Inside Oven (+$25)</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" class="addon-checkbox" data-label="Inside Fridge" data-price="25" style="margin-right: 10px; width: 18px; height: 18px;">
+            <span style="color: #1e293b; font-size: 14px;">Inside Fridge (+$25)</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" class="addon-checkbox" data-label="Inside Cabinets" data-price="30" style="margin-right: 10px; width: 18px; height: 18px;">
+            <span style="color: #1e293b; font-size: 14px;">Inside Cabinets (+$30)</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" class="addon-checkbox" data-label="Garage Sweep" data-price="35" style="margin-right: 10px; width: 18px; height: 18px;">
+            <span style="color: #1e293b; font-size: 14px;">Garage Sweep (+$35)</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" class="addon-checkbox" data-label="Patio/Balcony" data-price="25" style="margin-right: 10px; width: 18px; height: 18px;">
+            <span style="color: #1e293b; font-size: 14px;">Patio/Balcony (+$25)</span>
+          </label>
+          <label style="display: flex; align-items: center; cursor: pointer;">
+            <input type="checkbox" class="addon-checkbox" data-label="Baseboard Cleaning" data-price="30" style="margin-right: 10px; width: 18px; height: 18px;">
+            <span style="color: #1e293b; font-size: 14px;">Baseboard Cleaning (+$30)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Calculate Button -->
+      <button onclick="calculateQuote()" class="btn-primary" style="width: 100%; background: #0ea5e9; color: white; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer;">
+        Calculate My Quote
+      </button>
+
+      <!-- Quote Result -->
+      <div id="quoteResult" style="margin-top: 20px; display: none;"></div>
+
+      <!-- Disclaimer -->
+      <p style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 16px;">
+        Final pricing may vary based on specific requirements
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const pricingRates = {
+      hourlyRates: {
+        twoTechnicians: 90,
+        oneTechnician: 45
+      }
+    };
+
+    let currentQuote = null;
+
+    function calculateQuote() {
+      const cleaningType = document.getElementById('cleaningType').value;
+      const technicianCount = parseInt(document.getElementById('technicians').value);
+      const bedrooms = parseInt(document.getElementById('bedrooms').value) || 1;
+      const bathrooms = parseInt(document.getElementById('bathrooms').value) || 1;
+      const sqft = parseInt(document.getElementById('sqft').value) || 0;
+      const petLevel = document.getElementById('pets').value;
+      const selectedHours = parseFloat(document.getElementById('hours').value);
+      
+      let breakdown = [];
+      
+      const hourlyRate = technicianCount === 2 ? pricingRates.hourlyRates.twoTechnicians : pricingRates.hourlyRates.oneTechnician;
+      const total = selectedHours * hourlyRate;
+      
+      breakdown.push(`${selectedHours} hours`);
+      breakdown.push(`${bedrooms} bedroom(s), ${bathrooms} bathroom(s)`);
+      if (sqft > 0) {
+        breakdown.push(`${sqft.toLocaleString()} sq ft`);
+      }
+      breakdown.push(`${technicianCount} cleaning technician(s)`);
+      
+      if (cleaningType !== 'standard') {
+        const typeName = cleaningType === 'deep' ? 'Deep cleaning' : 'Move in/out cleaning';
+        breakdown.push(typeName);
+      }
+      
+      if (petLevel !== 'none') {
+        const petLabels = {
+          light: 'Light pet hair',
+          heavy: 'Heavy pet hair',
+          buildup: 'Heavy build-up / First time clean'
+        };
+        breakdown.push(petLabels[petLevel]);
+      }
+      
+      const addOnCheckboxes = document.querySelectorAll('.addon-checkbox:checked');
+      let addOnTotal = 0;
+      const selectedAddOns = [];
+      addOnCheckboxes.forEach(checkbox => {
+        const label = checkbox.dataset.label;
+        const price = parseFloat(checkbox.dataset.price);
+        addOnTotal += price;
+        selectedAddOns.push({ label, price });
+      });
+      
+      selectedAddOns.forEach(addon => {
+        breakdown.push(`${addon.label} (+$${addon.price})`);
+      });
+
+      const finalTotal = total + addOnTotal;
+
+      currentQuote = {
+        total: finalTotal.toFixed(2),
+        hours: selectedHours,
+        breakdown: breakdown
+      };
+
+      displayQuote();
+    }
+
+    function displayQuote() {
+      const resultDiv = document.getElementById('quoteResult');
+      
+      if (currentQuote && currentQuote.total > 0) {
+        resultDiv.innerHTML = `
+          <div class="quote-result" style="background: #f8fafc; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0;">
+            <div style="text-align: center; margin-bottom: 20px;">
+              <div style="color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Estimated Total</div>
+              <div style="color: #0ea5e9; font-size: 40px; font-weight: 700;">$${currentQuote.total}</div>
+            </div>
+            <div style="border-top: 2px solid #e2e8f0; padding-top: 16px;">
+              <div style="color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 12px;">Details:</div>
+              ${currentQuote.breakdown.map(item => `
+                <div style="color: #64748b; font-size: 14px; margin-bottom: 6px;">• ${item}</div>
+              `).join('')}
+            </div>
+            <button onclick="showBookingForm()" class="btn-primary" style="width: 100%; margin-top: 20px; background: #0ea5e9; color: white; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer;">
+              Book Now
+            </button>
+          </div>
+        `;
+        resultDiv.style.display = 'block';
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function showBookingForm() {
+      const resultDiv = document.getElementById('quoteResult');
+      const today = new Date();
+      const minDate = today.toISOString().split('T')[0];
+      
+      resultDiv.innerHTML = `
+        <div class="quote-result" style="background: #f8fafc; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0;">
+          <div style="text-align: center; margin-bottom: 24px;">
+            <h2 style="color: #1e293b; font-size: 20px; font-weight: 700; margin-bottom: 8px;">Book Your Cleaning</h2>
+            <p style="color: #64748b; font-size: 14px;">Estimated Total: <strong style="color: #0ea5e9;">$${currentQuote.total}</strong></p>
+          </div>
+          
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Your Name</label>
+            <input type="text" id="customerName" placeholder="John Smith" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; box-sizing: border-box;">
+          </div>
+          
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Phone Number</label>
+            <input type="tel" id="customerPhone" placeholder="(555) 123-4567" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; box-sizing: border-box;">
+          </div>
+          
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Email</label>
+            <input type="email" id="customerEmail" placeholder="john@example.com" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; box-sizing: border-box;">
+          </div>
+          
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Preferred Date</label>
+            <input type="date" id="bookingDate" min="${minDate}" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; box-sizing: border-box;" onchange="updateTimeSlots()">
+            <div id="dateError" style="color: #ef4444; font-size: 12px; margin-top: 4px; display: none;"></div>
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; color: #1e293b; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Preferred Time</label>
+            <select id="bookingTime" class="input-field" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 16px; color: #1e293b; background: white; cursor: pointer;" disabled>
+              <option value="">Select a date first</option>
+            </select>
+          </div>
+          
+          <div style="display: grid; gap: 12px;">
+            <button onclick="displayQuote()" class="btn-secondary" style="width: 100%; background: #64748b; color: white; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer;">
+              Back to Quote
+            </button>
+            <button onclick="submitBooking()" id="submitBtn" class="btn-primary" style="width: 100%; background: #0ea5e9; color: white; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 16px; border: none; cursor: pointer; opacity: 0.5;" disabled>
+              Submit Booking Request
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTimeSlots() {
+      const dateInput = document.getElementById('bookingDate');
+      const timeSelect = document.getElementById('bookingTime');
+      const dateError = document.getElementById('dateError');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      if (!dateInput.value) {
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = '<option value="">Select a date first</option>';
+        return;
+      }
+      
+      const selectedDate = new Date(dateInput.value + 'T00:00:00');
+      const dayOfWeek = selectedDate.getDay();
+      
+      if (dayOfWeek === 0) {
+        dateError.textContent = 'We are closed on Sundays. Please select another day.';
+        dateError.style.display = 'block';
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = '<option value="">Closed on Sundays</option>';
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+        return;
+      }
+      
+      dateError.style.display = 'none';
+      
+      const times = [];
+      for (let hour = 8; hour <= 18; hour++) {
+        const period = hour >= 12 ? 'PM' : 'AM';
+        const displayHour = hour > 12 ? hour - 12 : hour;
+        times.push(`${displayHour}:00 ${period}`);
+      }
+      
+      timeSelect.disabled = false;
+      timeSelect.innerHTML = '<option value="">Select a time</option>' + 
+        times.map(time => `<option value="${time}">${time}</option>`).join('');
+      
+      timeSelect.onchange = function() {
+        if (timeSelect.value) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        } else {
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = '0.5';
+        }
+      };
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('customerName').value;
+      const phone = document.getElementById('customerPhone').value;
+      const email = document.getElementById('customerEmail').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('bookingTime').value;
+      
+      if (!name || !phone || !date || !time) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      
+      const resultDiv = document.getElementById('quoteResult');
+      resultDiv.innerHTML = `
+        <div class="quote-result" style="background: #f0fdf4; padding: 24px; border-radius: 12px; border: 2px solid #86efac; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 16px;">✓</div>
+          <h2 style="color: #166534; font-size: 20px; font-weight: 700; margin-bottom: 8px;">Booking Request Submitted!</h2>
+          <p style="color: #15803d; font-size: 14px; margin-bottom: 16px;">Thank you, ${name}! We'll contact you shortly to confirm your appointment.</p>
+          <div style="background: white; padding: 16px; border-radius: 8px; text-align: left;">
+            <p style="color: #1e293b; font-size: 14px; margin-bottom: 8px;"><strong>Date:</strong> ${new Date(date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p style="color: #1e293b; font-size: 14px; margin-bottom: 8px;"><strong>Time:</strong> ${time}</p>
+            <p style="color: #1e293b; font-size: 14px;"><strong>Estimated Total:</strong> $${currentQuote.total}</p>
+          </div>
+          <button onclick="resetCalculator()" class="btn-primary" style="margin-top: 20px; background: #0ea5e9; color: white; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; border: none; cursor: pointer;">
+            Get Another Quote
+          </button>
+        </div>
+      `;
+    }
+
+    function resetCalculator() {
+      document.getElementById('quoteResult').style.display = 'none';
+      document.getElementById('cleaningType').value = 'standard';
+      document.getElementById('technicians').value = '2';
+      document.getElementById('bedrooms').value = '2';
+      document.getElementById('bathrooms').value = '2';
+      document.getElementById('sqft').value = '';
+      document.getElementById('hours').value = '3.5';
+      document.getElementById('pets').value = 'none';
+      document.querySelectorAll('.addon-checkbox').forEach(cb => cb.checked = false);
+      currentQuote = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
